@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RC782 — تاقیکرنا ئایۆنا و ژمارا ئۆکسانێ</title>
+  <style>
+    :root {
+      --bg: #f2f5f3;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5c687a;
+      --border: #dde3ec;
+      --primary: #14532d;
+      --primary-soft: #ecfdf5;
+      --gold-1: #fde047;
+      --gold-2: #eab308;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    /* RC782 Banner Style */
+    .rc-banner {
+      background: linear-gradient(135deg, #0b4a26 0%, #166534 55%, #0f5132 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(11, 74, 38, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .rc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+      color: #0b3b1e;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.6px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+      margin-bottom: 14px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .rc-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.15rem, 4.4vw, 1.7rem);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .rc-sub {
+      margin: 0;
+      font-size: clamp(0.9rem, 3.4vw, 1.05rem);
+      color: #dcfce7;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #bbf7d0;
+    }
+
+    .pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: #a7f3d0;
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    select, button.btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.btn-primary:hover {
+      background: #166534;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .q-prompt {
+      font-size: clamp(1.1rem, 4vw, 1.35rem);
+      font-weight: 800;
+      margin: 6px 0 16px;
+    }
+
+    .ltr-token {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    .opt-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 800;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--ok-text);
+    }
+
+    .feedback.bad {
+      background: var(--bad-bg);
+      border: 1px solid #fecaca;
+      color: var(--bad-text);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="rc-banner">
+      <div class="rc-badge">✦ RC782 ✦</div>
+      <h1 class="rc-title">هندێک ئایۆنین (ئێک و چەند) گەردیلە وەک: (ناڤ - هێما - ژمارا ئۆکسان)</h1>
+      <p class="rc-sub">پرسیار و هەڵبژارتن — هەلبژێرە دا بەرسڤێن ڕاست بلند بکەی</p>
+    </header>
+
+    <div class="card">
+      <div class="mode-row">
+        <select id="typeSelect" aria-label="جورێ پرسیارێ">
+          <option value="mixed">تێکەڵ (ناڤ، هێما، ژمارا ئۆکسانێ)</option>
+          <option value="nameToSym">ناڤێ کوردی → هێمایا ئایۆنی</option>
+          <option value="symToName">هێمایا ئایۆنی → ناڤێ کوردی</option>
+          <option value="ionToCharge">ئایۆن → ژمارا ئۆکسانێ</option>
+        </select>
+
+        <select id="chargeSelect" aria-label="فلتەرێ بارگەی">
+          <option value="all">هەمی بارگە</option>
+          <option value="+1">کاتیۆن +1</option>
+          <option value="+2">کاتیۆن +2</option>
+          <option value="+3">کاتیۆن +3</option>
+          <option value="-1">ئەنیۆن -1</option>
+          <option value="-2">ئەنیۆن -2</option>
+          <option value="-3">ئەنیۆن -3</option>
+        </select>
+
+        <button type="button" class="btn" id="resetBtn">دەستپێکرنڤە</button>
+      </div>
+
+      <div class="topbar">
+        <div class="stats">
+          <span class="pill ok" id="scorePill">ڕاست: 0</span>
+          <span class="pill" id="countPill">پرسیار: 0</span>
+          <span class="pill" id="streakPill">بەردەوام: 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-meta">
+        <span id="qKindLabel">پرسیار</span>
+        <span id="qChargeLabel"></span>
+      </div>
+      <div class="q-prompt" id="qPrompt">دهێتە بارکرن...</div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <div class="actions">
+        <span class="sub" id="hintText">هەڵبژارتنەکێ هەلبژێرە</span>
+        <button type="button" class="btn btn-primary" id="nextBtn" disabled>پرسیارا دویڤ دا</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var ITEMS = [
+        // کاتیۆن +1
+        { name: "مس", symbol: "Cu⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "زێڕ", symbol: "Ag⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "ئەممۆنیۆم", symbol: "NH₄⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "جیوە (ئێک)", symbol: "Hg₂²⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "هایدرۆجین", symbol: "H⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "هایدرۆنیۆم", symbol: "H₃O⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "لیتیۆم", symbol: "Li⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "سۆدیۆم", symbol: "Na⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "پۆتاسیۆم", symbol: "K⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "ڕۆبیدیۆم", symbol: "Rb⁺", charge: "+1", kind: "کاتیۆن [+]" },
+        { name: "سیزیۆم", symbol: "Cs⁺", charge: "+1", kind: "کاتیۆن [+]" },
+
+        // کاتیۆن +2
+        { name: "جیوە (دوو)", symbol: "Hg²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "مس (دوو)", symbol: "Cu²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "کۆباڵت", symbol: "Co²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "مەنگەنیز", symbol: "Mn²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "نیکڵ", symbol: "Ni²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "ڤەنادیۆم (دوو)", symbol: "V²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "تەنەکە", symbol: "Sn²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "کادمیۆم", symbol: "Cd²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "ئاسن (دوو)", symbol: "Fe²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "کالسیۆم", symbol: "Ca²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "باریۆم", symbol: "Ba²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "مەگنیسیۆم", symbol: "Mg²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "سترۆنتیۆم", symbol: "Sr²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+        { name: "بێریلیۆم", symbol: "Be²⁺", charge: "+2", kind: "کاتیۆن [+]" },
+
+        // کاتیۆن +3
+        { name: "ئەلەمنیۆم", symbol: "Al³⁺", charge: "+3", kind: "کاتیۆن [+]" },
+        { name: "زێڕ (سێ)", symbol: "Au³⁺", charge: "+3", kind: "کاتیۆن [+]" },
+        { name: "کرۆم", symbol: "Cr³⁺", charge: "+3", kind: "کاتیۆن [+]" },
+        { name: "ئاسن (سێ)", symbol: "Fe³⁺", charge: "+3", kind: "کاتیۆن [+]" },
+        { name: "ڤەنادیۆم (سێ)", symbol: "V³⁺", charge: "+3", kind: "کاتیۆن [+]" },
+        { name: "تیتانیۆم", symbol: "Ti³⁺", charge: "+3", kind: "کاتیۆن [+]" },
+        { name: "بۆرۆن", symbol: "B³⁺", charge: "+3", kind: "کاتیۆن [+]" },
+
+        // ئەنیۆن -1
+        { name: "سەرکات", symbol: "CH₃COO⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "برۆمات", symbol: "BrO₃⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "هایپۆ کلۆریت", symbol: "ClO⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "کلۆریت", symbol: "ClO₂⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "کلۆرات", symbol: "ClO₃⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "پیرۆ کلۆرات", symbol: "ClO₄⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "سیانید", symbol: "CN⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "نیتریت", symbol: "NO₂⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "نیترات", symbol: "NO₃⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "پیرمەنگەنات", symbol: "MnO₄⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "هایدرید", symbol: "H⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "ئەماید", symbol: "NH₂⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "هیدرۆکسید", symbol: "OH⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "فلۆرید", symbol: "F⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "کلۆرید", symbol: "Cl⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "برۆمید", symbol: "Br⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+        { name: "یۆدید", symbol: "I⁻", charge: "-1", kind: "ئەنیۆن [-]" },
+
+        // ئەنیۆن -2
+        { name: "کاربۆنات", symbol: "CO₃²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+        { name: "کرۆمات", symbol: "CrO₄²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+        { name: "دوانە کرۆمات", symbol: "Cr₂O₇²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+        { name: "ئۆکزالات", symbol: "C₂O₄²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+        { name: "گۆگردیت", symbol: "SO₃²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+        { name: "گۆگردات", symbol: "SO₄²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+        { name: "گۆگردید", symbol: "S²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+        { name: "ئۆکسید", symbol: "O²⁻", charge: "-2", kind: "ئەنیۆن [-]" },
+
+        // ئەنیۆن -3
+        { name: "فۆسفات", symbol: "PO₄³⁻", charge: "-3", kind: "ئەنیۆن [-]" },
+        { name: "فۆسفیت", symbol: "PO₃³⁻", charge: "-3", kind: "ئەنیۆن [-]" },
+        { name: "زەرنێخات", symbol: "AsO₄³⁻", charge: "-3", kind: "ئەنیۆن [-]" },
+        { name: "نیتزید", symbol: "N³⁻", charge: "-3", kind: "ئەنیۆن [-]" }
+      ];
+
+      var ALL_CHARGES = ["+1", "+2", "+3", "-1", "-2", "-3"];
+
+      var score = 0;
+      var total = 0;
+      var streak = 0;
+      var currentQ = null;
+
+      var typeSelect = document.getElementById("typeSelect");
+      var chargeSelect = document.getElementById("chargeSelect");
+      var resetBtn = document.getElementById("resetBtn");
+      var nextBtn = document.getElementById("nextBtn");
+
+      function randInt(n) {
+        return Math.floor(Math.random() * n);
+      }
+
+      function shuffle(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = randInt(i + 1);
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getPool() {
+        var ch = chargeSelect.value;
+        if (ch === "all") return ITEMS;
+        var filtered = [];
+        for (var i = 0; i < ITEMS.length; i++) {
+          if (ITEMS[i].charge === ch) filtered.push(ITEMS[i]);
+        }
+        return filtered.length >= 4 ? filtered : ITEMS;
+      }
+
+      function updateStats() {
+        document.getElementById("scorePill").textContent = "ڕاست: " + score;
+        document.getElementById("countPill").textContent = "پرسیار: " + total;
+        document.getElementById("streakPill").textContent = "بەردەوام: " + streak;
+      }
+
+      function buildQuestion() {
+        var pool = getPool();
+        var target = pool[randInt(pool.length)];
+        var mode = typeSelect.value;
+        if (mode === "mixed") {
+          var modes = ["nameToSym", "symToName", "ionToCharge"];
+          mode = modes[randInt(modes.length)];
+        }
+
+        var promptHtml = "";
+        var kindText = "";
+        var options = [];
+        var correctAnswer = "";
+        var isLtrOption = false;
+
+        if (mode === "nameToSym") {
+          kindText = "ناڤ → هێما";
+          promptHtml = "هێمایا ئایۆنێ «" + target.name + "» چییە؟";
+          correctAnswer = target.symbol;
+          isLtrOption = true;
+
+          var others = shuffle(ITEMS.filter(function (x) { return x.symbol !== target.symbol; }));
+          options = [target.symbol];
+          for (var i = 0; i < others.length && options.length < 4; i++) {
+            if (options.indexOf(others[i].symbol) === -1) {
+              options.push(others[i].symbol);
+            }
+          }
+          options = shuffle(options);
+        } else if (mode === "symToName") {
+          kindText = "هێما → ناڤ";
+          promptHtml = 'ناڤێ کوردی یێ ئایۆنێ <span class="ltr-token">' + target.symbol + "</span> چییە؟";
+          correctAnswer = target.name;
+          isLtrOption = false;
+
+          var others2 = shuffle(ITEMS.filter(function (x) { return x.name !== target.name; }));
+          options = [target.name];
+          for (var j = 0; j < others2.length && options.length < 4; j++) {
+            if (options.indexOf(others2[j].name) === -1) {
+              options.push(others2[j].name);
+            }
+          }
+          options = shuffle(options);
+        } else {
+          kindText = "ژمارا ئۆکسانێ";
+          promptHtml = 'ژمارا ئۆکسانێ یا <span class="ltr-token">' + target.symbol + "</span> (" + target.name + ") چەندە؟";
+          correctAnswer = target.charge;
+          isLtrOption = true;
+
+          var otherCharges = shuffle(ALL_CHARGES.filter(function (c) { return c !== target.charge; }));
+          options = [target.charge].concat(otherCharges.slice(0, 3));
+          options = shuffle(options);
+        }
+
+        currentQ = {
+          target: target,
+          correctAnswer: correctAnswer,
+          explanation: target.name + " (" + target.symbol + ") — " + target.kind + " — ژمارا ئۆکسانێ: " + target.charge
+        };
+
+        document.getElementById("qKindLabel").textContent = kindText;
+        document.getElementById("qChargeLabel").textContent = target.kind;
+        document.getElementById("qPrompt").innerHTML = promptHtml;
+
+        var box = document.getElementById("optionsBox");
+        box.innerHTML = "";
+
+        var letters = ["أ", "ب", "ج", "د"];
+        for (var k = 0; k < options.length; k++) {
+          var optVal = options[k];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.setAttribute("data-val", optVal);
+
+          var rightSide = document.createElement("span");
+          rightSide.textContent = letters[k] + " .";
+
+          var valSide = document.createElement("span");
+          valSide.textContent = optVal;
+          if (isLtrOption) valSide.className = "opt-ltr";
+
+          btn.appendChild(rightSide);
+          btn.appendChild(valSide);
+
+          btn.addEventListener("click", function () {
+            handleAnswer(this.getAttribute("data-val"));
+          });
+
+          box.appendChild(btn);
+        }
+
+        var fb = document.getElementById("feedbackBox");
+        fb.className = "feedback";
+        fb.textContent = "";
+        nextBtn.disabled = true;
+        document.getElementById("hintText").textContent = "هەڵبژارتنەکێ هەلبژێرە";
+      }
+
+      function handleAnswer(chosen) {
+        total += 1;
+        var isRight = chosen === currentQ.correctAnswer;
+        if (isRight) {
+          score += 1;
+          streak += 1;
+        } else {
+          streak = 0;
+        }
+        updateStats();
+
+        var btns = document.querySelectorAll("#optionsBox .opt-btn");
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var val = b.getAttribute("data-val");
+          b.disabled = true;
+          if (val === currentQ.correctAnswer) {
+            b.classList.add("correct");
+          } else if (val === chosen && !isRight) {
+            b.classList.add("wrong");
+          }
+        }
+
+        var fb = document.getElementById("feedbackBox");
+        fb.classList.add("show");
+        if (isRight) {
+          fb.classList.remove("bad");
+          fb.classList.add("ok");
+          fb.textContent = "گەلەک ڕاستە! " + currentQ.explanation;
+        } else {
+          fb.classList.remove("ok");
+          fb.classList.add("bad");
+          fb.textContent = "شاشە! بەرسڤا ڕاست: " + currentQ.correctAnswer + " — " + currentQ.explanation;
+        }
+
+        nextBtn.disabled = false;
+        document.getElementById("hintText").textContent = "بۆ پرسیارا نوی دوگمەیا «پرسیارا دویڤ دا» کلیک بکە";
+      }
+
+      nextBtn.addEventListener("click", buildQuestion);
+      typeSelect.addEventListener("change", buildQuestion);
+      chargeSelect.addEventListener("change", buildQuestion);
+      resetBtn.addEventListener("click", function () {
+        score = 0;
+        total = 0;
+        streak = 0;
+        updateStats();
+        buildQuestion();
+      });
+
+      updateStats();
+      buildQuestion();
+    })();
+  </script>
+</body>
+</html>
